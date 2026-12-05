@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <title>Vetiko · Book a barber in Kochi</title>
+<base href="/vetiko/">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vetiko">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0A1F6E">
+<script>
+(function () {
+  window.__VETTI_BASE__ = "/vetiko/";
+  // The preview may run in a sandboxed frame: keep navigation and storage from throwing.
+  ['pushState', 'replaceState'].forEach(function (k) {
+    var o = history[k].bind(history);
+    history[k] = function (s, t, u) { try { return o(s, t, u); } catch (e) { try { return o(s, t); } catch (_) {} } };
+  });
+  try { localStorage.setItem('__v', '1'); localStorage.removeItem('__v'); }
+  catch (e) {
+    var m = {};
+    var mem = { getItem: function (k) { return k in m ? m[k] : null; }, setItem: function (k, v) { m[k] = String(v); },
+      removeItem: function (k) { delete m[k]; }, clear: function () { m = {}; }, key: function (i) { return Object.keys(m)[i] || null; },
+      get length() { return Object.keys(m).length; } };
+    try { Object.defineProperty(window, 'localStorage', { value: mem, configurable: true }); } catch (_) {}
+  }
+})();
+</script>
+<script type="module" src="./preview/boot.js"></script>
+
+    <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
+    <style id="expo-reset">
+      /* These styles make the body full-height */
+      html,
+      body {
+        height: 100%;
+      }
+      /* These styles disable body scrolling if you are using <ScrollView> */
+      body {
+        overflow: hidden;
+      }
+      /* These styles make the root element full-height */
+      #root {
+        display: flex;
+        height: 100%;
+        flex: 1;
+      }
+    </style>
+  <link rel="icon" href="/vetiko/favicon.ico"/></head>
+
+  <body>
+    <!-- Use static rendering with Expo Router to support running without JavaScript. -->
+    <noscript> You need to enable JavaScript to run this app. </noscript>
+    <!-- The root element for your Expo app. -->
+    <div id="root"></div>
+  <script src="./app-js/static/js/web/x__expo-metro-runtime-ed4c1cfa6193d76fc294130e42bd1916.js" defer></script><script src="./app-js/static/js/web/x__common-7171f600ce8d17810c3e2a0d034cef47.js" defer></script><script src="./app-js/static/js/web/entry-267639b5c408c73456534f25bfa8cb00.js" defer></script>
+</body>
+</html>

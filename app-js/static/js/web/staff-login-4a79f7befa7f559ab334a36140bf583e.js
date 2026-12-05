@@ -1,0 +1,1 @@
+__d(function(g,r,i,a,m,e,d){"use strict";Object.defineProperty(e,'__esModule',{value:!0}),Object.defineProperty(e,"default",{enumerable:!0,get:function(){return c}});var t=r(d[0]),n=r(d[1]),o=r(d[2]);function c(){const c=(0,t.c)(1);let u;return c[0]===Symbol.for("react.memo_cache_sentinel")?(u=(0,o.jsx)(n.PasswordLoginScreen,{mode:"barber"}),c[0]=u):u=c[0],u}},783,[791,1045,6]);
