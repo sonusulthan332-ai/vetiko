@@ -410,6 +410,20 @@ export async function createBackend({ PGlite, btree_gist, sql, dataDir }) {
   async function fn(name, headers, rawBody) {
     const token = (headers.get('authorization') || '').replace(/^Bearer /i, '');
     const body = rawBody ? JSON.parse(rawBody) : {};
+    if (name === 'payments-create' && body.gift_id) {
+      return asUser(token, async (tx) => {
+        const r = await tx.query(`select to_jsonb(d) as j from public.gift_payment_due($1::uuid) d`, [body.gift_id]);
+        return json(200, { mode: 'test', ...r.rows[0].j });
+      });
+    }
+    if (name === 'payments-test-pay' && body.gift_id) {
+      const due = await asUser(token, async (tx) =>
+        (await tx.query(`select to_jsonb(d) as j from public.gift_payment_due($1::uuid) d`, [body.gift_id])).rows[0].j);
+      const id = Math.random().toString(36).slice(2, 12);
+      const r = await db.query(`select to_jsonb(public.confirm_gift_payment($1::uuid, $2, $3, $4::int)) as j`,
+        [body.gift_id, 'plink_test_' + id, 'pay_test_' + id, due.amount_paise]);
+      return json(200, { gift: r.rows[0].j });
+    }
     if (name === 'payments-create') {
       return asUser(token, async (tx) => {
         const r = await tx.query(`select to_jsonb(d) as j from public.booking_payment_due($1::uuid) d`, [body.booking_id]);
