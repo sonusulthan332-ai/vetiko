@@ -1,0 +1,24 @@
+{
+ "name": "Vetiko",
+ "short_name": "Vetiko",
+ "description": "Book a barber in Kochi",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#0A1F6E",
+ "theme_color": "#0A1F6E",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
