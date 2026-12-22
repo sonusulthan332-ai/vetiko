@@ -298,17 +298,9 @@ export async function createBackend({ PGlite, btree_gist, sql, dataDir }) {
       } else {
         const rows = Array.isArray(payload) ? payload : [payload];
         const cols = Object.keys(rows[0] || {});
-        const values = rows.map(
-          (r) =>
-            `(${cols
-              .map((c) => {
-                const v = r[c];
-                params.push(v === null || v === undefined ? null : typeof v === 'object' ? JSON.stringify(v) : String(v));
-                return `$${params.length}`;
-              })
-              .join(', ')})`,
-        );
-        text = `insert into public.${q(table)} as t0 (${cols.map(q).join(', ')}) values ${values.join(', ')}${returning}`;
+        // Like PostgREST: JSON values become the column's real type (int[] arrays included).
+        params.push(JSON.stringify(rows));
+        text = `insert into public.${q(table)} as t0 (${cols.map(q).join(', ')}) select ${cols.map((c) => 'r.' + q(c)).join(', ')} from jsonb_populate_recordset(null::public.${q(table)}, $1::jsonb) r${returning}`;
       }
       return asUser(token, async (tx) => {
         const r = await tx.query(text, params);
