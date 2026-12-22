@@ -56,7 +56,7 @@ h2{font:700 clamp(38px,5.4vw,68px)/1.04 var(--f);letter-spacing:-.045em;max-widt
 </style>
 <header id="nav"><div class="w"><a href="#top" aria-label="Vetiko home"><img id="lg" alt="Vetiko" style="height:24px;filter:invert(1);display:block"></a>
 <nav aria-label="Main"><a href="#what">Services</a><a href="#how">How it works</a><a href="#salons">For salons</a><a href="#faq">FAQ</a></nav>
-<a class="btn" href="#join">Get early access</a></div></header>
+<a class="btn" href="#early" data-form="customer">Get early access</a></div></header>
 
 <style>
 #top{position:relative;padding:150px 0 0;text-align:center;overflow:hidden}
@@ -103,7 +103,7 @@ h2{font:700 clamp(38px,5.4vw,68px)/1.04 var(--f);letter-spacing:-.045em;max-widt
 <div class="pill" data-r><i></i>Haircut booking app · Kochi</div>
 <h1 data-r data-words>Your haircut. <span class="g">Your time.</span></h1>
 <p class="sub" data-r style="transition-delay:.25s">Book your barber in seconds.<br>Walk in. Sit down. No waiting.</p>
-<div class="cta2" data-r style="transition-delay:.4s"><a class="btn mg" href="#join">Get early access</a><a class="btn gh mg" href="#salons">For salon owners</a></div>
+<div class="cta2" data-r style="transition-delay:.4s"><a class="btn mg" href="#early" data-form="customer">Get early access</a><a class="btn gh mg" href="#list-salon" data-form="salon">List your salon</a></div>
 <div class="stage" data-r style="transition-delay:.5s">
  <div class="fl" data-p="-.12" style="left:2%;top:120px"><i style="background:rgba(66,185,255,.15);color:var(--sky)">✂</i>Haircut + beard · 45 min</div>
  <div class="fl" data-p=".1" style="right:0;top:240px"><i style="background:rgba(93,224,180,.15);color:var(--mint)">%</i>Off-peak offers</div>
@@ -228,6 +228,7 @@ input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#2c2
 <div class="feat" id="feat"></div></div>
 <div class="box crm" data-r><div><h3 style="font:700 28px var(--f);letter-spacing:-.03em">Already have a CRM?</h3><p style="color:var(--mute);margin-top:8px">Vetiko sends every booking straight into your system and brings your outlets, barbers and prices back. Head office sees every branch on one screen.</p></div>
 <div class="flow" aria-hidden="true"><div class="nd" style="left:0">Vetiko<small>Bookings</small></div><div class="msg"></div><div class="msg b"></div><div class="nd" style="right:0">Your CRM<small>Every outlet</small></div></div></div>
+<div style="text-align:center;margin-top:44px" data-r><a class="btn mg" href="#list-salon" data-form="salon">List your salon</a></div>
 </div></section>
 
 <style>
@@ -252,8 +253,26 @@ footer{max-width:1200px;margin:90px auto 0;padding:40px 24px 60px;border-top:1px
 <section id="join"><div class="cta"><div class="rg"></div><div style="position:relative">
 <h2 data-r data-words>Be one of the first <span class="g">in Kochi.</span></h2>
 <p class="sub" data-r>Customers get early access the day we launch. Salons join in five minutes.</p>
-<div class="cta2" data-r><a class="btn mg" href="#top">Get early access</a><a class="btn gh mg" href="#salons">List your salon</a></div></div></div></section>
-<footer><img id="lg2" alt="Vetiko" style="height:20px;filter:invert(1);opacity:.75"><span>Barber booking, reimagined · Made in Kochi</span></footer>
+<div class="cta2" data-r><a class="btn mg" href="#early" data-form="customer">Get early access</a><a class="btn gh mg" href="#list-salon" data-form="salon">List your salon</a></div></div></div></section>
+<style>
+#fm{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#fm.on{display:flex;animation:fi .3s}@keyframes fi{from{opacity:0}}
+#fm .pn{position:relative;width:min(100%,520px);max-height:92vh;overflow:auto;background:#111113;border:1px solid var(--line);border-radius:32px;padding:38px 32px 30px;animation:pu .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes pu{from{transform:translateY(30px) scale(.97);opacity:0}}
+#fm h3{font:700 32px/1.1 var(--f);letter-spacing:-.04em}#fm .ds{color:var(--mute);margin:8px 0 24px;font-size:16px}
+#fm label{display:block;font:600 14px var(--f);color:#c7c7cc;margin:14px 0 6px}#fm label small{color:#5f5f66;font-weight:500}
+#fm input,#fm select,#fm textarea{width:100%;height:50px;border-radius:14px;border:1px solid rgba(255,255,255,.12);background:#1C1C1E;color:var(--ink);font:500 16px var(--f);padding:0 16px;outline:none;transition:border-color .2s}
+#fm textarea{height:90px;padding:12px 16px;resize:vertical}
+#fm input:focus,#fm select:focus,#fm textarea:focus{border-color:var(--sky)}
+#fm .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#fm .btn{width:100%;justify-content:center;margin-top:24px}#fm .btn[disabled]{opacity:.6;cursor:wait}
+#fm .x{position:absolute;right:16px;top:16px;width:40px;height:40px;border-radius:50%;border:0;background:#1C1C1E;color:var(--mute);font-size:22px;cursor:pointer}
+#fm .er{color:#FF453A;font-size:14px;margin-top:12px;min-height:1em}
+#fm .done{text-align:center;padding:30px 0 10px}#fm .done .ok{margin:0 auto 18px}#fm .done .ok svg{animation:draw .8s .1s forwards}
+@media(max-width:500px){#fm .two{grid-template-columns:1fr}#fm .pn{padding:34px 20px 24px}}
+</style>
+<div id="fm" role="dialog" aria-modal="true" aria-labelledby="fmt"><div class="pn"><button class="x" type="button" aria-label="Close">×</button><div id="fmb"></div></div></div>
+<footer><img id="lg2" alt="Vetiko" style="height:20px;filter:invert(1);opacity:.75"><span>Barber booking, reimagined · Made in Kochi · <a href="mailto:vetiko.in@gmail.com" style="text-decoration:underline">vetiko.in@gmail.com</a></span></footer>
 
 <script>
 {
@@ -306,6 +325,40 @@ const SV=[['Haircut','30 min','',SC],['Beard trim','15 min','','<path d="M5 8c0 
  ['Hair colour','60 min','','<path d="M19 3 9 13M7 15a3 3 0 1 0 2 2"/><path d="M15 3h4v4"/>'],['Facial','45 min','','<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9 15c1.5 1.5 4.5 1.5 6 0"/>']];
 $('sv').innerHTML=SV.map((s,i)=>`<div class="si" data-r style="transition-delay:${(i%4)*.08}s"><svg viewBox="0 0 24 24">${s[3]}</svg><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 document.querySelectorAll('#sv [data-r]').forEach(e=>io.observe(e));
+
+const EMAIL='vetiko.in@gmail.com';
+const AREAS2=['Kakkanad','Edappally','Kaloor','Vyttila','Palarivattom','Panampilly Nagar','Fort Kochi','Aluva','Thrippunithura','Other'];
+const opts=AREAS2.map(a=>`<option>${a}</option>`).join('');
+const FORMS={
+ salon:{t:'List your salon',d:'Tell us about your shop. Our team will call you to get you set up.',s:'New salon listing request · Vetiko',f:`
+  <label for="f1">Salon name</label><input id="f1" name="Salon name" required autocomplete="organization">
+  <div class="two"><div><label for="f2">Your name</label><input id="f2" name="Owner name" required autocomplete="name"></div>
+  <div><label for="f3">Phone / WhatsApp</label><input id="f3" name="Phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 +()-]{8,}"></div></div>
+  <div class="two"><div><label for="f4">Area</label><select id="f4" name="Area" required><option value="">Choose</option>${opts}</select></div>
+  <div><label for="f5">Number of barbers</label><select id="f5" name="Barbers" required><option value="">Choose</option><option>1</option><option>2–3</option><option>4–6</option><option>7+</option></select></div></div>
+  <label for="f6">Email <small>(optional)</small></label><input id="f6" name="Email" type="email" autocomplete="email">
+  <label for="f7">Instagram or Google Maps link <small>(optional)</small></label><input id="f7" name="Link">`,b:'Send request',ok:'Thanks! We\'ve got your salon details. The Vetiko team will call you soon.'},
+ customer:{t:'Get early access',d:'Be first to book when Vetiko opens in Kochi.',s:'New early access sign-up · Vetiko',f:`
+  <label for="g1">Your name</label><input id="g1" name="Name" required autocomplete="name">
+  <label for="g2">Phone / WhatsApp</label><input id="g2" name="Phone" type="tel" required autocomplete="tel" inputmode="tel" pattern="[0-9 +()-]{8,}">
+  <label for="g3">Email <small>(optional)</small></label><input id="g3" name="Email" type="email" autocomplete="email">
+  <label for="g4">Your area</label><select id="g4" name="Area" required><option value="">Choose</option>${opts}</select>`,b:'Get early access',ok:'You\'re on the list! We\'ll message you the day Vetiko launches.'}};
+const fm=$('fm'),fmb=$('fmb');let last=null;
+const openF=k=>{const c=FORMS[k];last=document.activeElement;
+ fmb.innerHTML=`<h3 id="fmt">${c.t}</h3><p class="ds">${c.d}</p><form novalidate>${c.f}<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"><button class="btn" type="submit">${c.b}</button><p class="er" role="alert"></p></form>`;
+ fm.classList.add('on');document.body.style.overflow='hidden';setTimeout(()=>fmb.querySelector('input,select').focus(),50);
+ const f=fmb.querySelector('form');f.addEventListener('submit',async ev=>{ev.preventDefault();const er=f.querySelector('.er');
+  if(!f.checkValidity()){er.textContent='Please fill in the required fields.';f.reportValidity();return}
+  const bt=f.querySelector('button');bt.disabled=true;bt.textContent='Sending…';er.textContent='';
+  const data=Object.fromEntries(new FormData(f));data._subject=c.s;data._template='table';data['Form']=c.t;
+  try{const res=await fetch('https://formsubmit.co/ajax/'+EMAIL,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});
+   const j=await res.json().catch(()=>({}));if(!res.ok||j.success==='false'||j.success===false)throw 0;
+   fmb.innerHTML=`<div class="done"><div class="ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><h3>Done</h3><p class="ds">${c.ok}</p><button class="btn" type="button" id="fmc">Close</button></div>`;$('fmc').onclick=closeF;
+  }catch(e){bt.disabled=false;bt.textContent=c.b;er.innerHTML='Couldn\'t send right now. Please try again, or email <a href="mailto:'+EMAIL+'" style="text-decoration:underline">'+EMAIL+'</a>.'}})};
+const closeF=()=>{fm.classList.remove('on');document.body.style.overflow='';if(location.hash==='#list-salon'||location.hash==='#early')history.replaceState(null,'',location.pathname);last&&last.focus()};
+document.querySelectorAll('[data-form]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();openF(a.dataset.form)}));
+fm.querySelector('.x').onclick=closeF;fm.addEventListener('click',e=>{if(e.target===fm)closeF()});addEventListener('keydown',e=>{if(e.key==='Escape'&&fm.classList.contains('on'))closeF()});
+if(location.hash==='#list-salon')openF('salon');if(location.hash==='#early')openF('customer');
 const ST=[['Find','See barbers near you who are free right now.','<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>','Who\'s free near you'],
  ['Book','Pick a service, a barber and a time.','<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>','Your slot, held'],
  ['Sit','Show your code and take the chair.','<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>','Straight to the chair']];
