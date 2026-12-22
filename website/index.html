@@ -86,18 +86,18 @@ h2{font:700 clamp(38px,5.4vw,68px)/1.04 var(--f);letter-spacing:-.045em;max-widt
 <div class="cta2" data-r style="transition-delay:.4s"><a class="btn mg" href="#join">Get early access</a><a class="btn gh mg" href="#salons">For salon owners</a></div>
 <div class="stage" data-r style="transition-delay:.5s">
  <div class="fl" data-p="-.12" style="left:2%;top:120px"><i style="background:rgba(66,185,255,.15);color:var(--sky)">✂</i>Haircut + beard · 45 min</div>
- <div class="fl" data-p=".1" style="right:0;top:240px"><i style="background:rgba(93,224,180,.15);color:var(--mint)">%</i>Off-peak · 20% off</div>
+ <div class="fl" data-p=".1" style="right:0;top:240px"><i style="background:rgba(93,224,180,.15);color:var(--mint)">%</i>Off-peak offers</div>
  <div class="fl" data-p="-.06" style="left:6%;top:470px"><i style="background:rgba(142,123,255,.15);color:var(--vio)">#</i>Check-in code 2679</div>
  <div class="fl" data-p=".14" style="right:4%;top:560px"><i style="background:rgba(255,255,255,.08)">✓</i>No waiting at the shop</div>
  <div class="ph" id="ph"><div class="scr"><div class="sb"><span>9:41</span><span>5G</span></div>
   <div class="v on" id="v0"><div class="m">Kakkanad, Kochi</div><h4>Who's free near you</h4><div class="srch">Search barbers, salons or styles</div><div class="chips"><span class="pk">Haircut</span><span>Beard</span><span>Shave</span><span>Kids</span></div>
    <div id="list"></div></div>
-  <div class="v" id="v1"><div class="cover"></div><h4 style="font-size:22px">Studio Nine</h4><div class="m">Classic haircut · 30 min · ₹250</div>
+  <div class="v" id="v1"><div class="cover"></div><h4 style="font-size:22px">Studio Nine</h4><div class="m">Classic haircut · 30 min</div>
    <div class="m" style="margin-top:14px;color:#c7c7cc;font-weight:600">Barber</div><div class="brb"><span class="pk"><i style="background:#1746D1">A</i>Arjun</span><span><i style="background:#8E7BFF">R</i>Rahul</span><span><i style="background:#1D9E75">S</i>Sanju</span></div>
    <div class="m" style="margin-top:14px;color:#c7c7cc;font-weight:600">Today</div><div class="tm" id="tm"></div><div class="bk" id="bk">Book 3:00 pm</div></div>
   <div class="v" id="v2"><div class="ok"><svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg></div><h4 style="text-align:center">You're booked</h4><div class="m" style="text-align:center">Studio Nine · Today, 3:00 pm</div>
    <div class="code"><span>2</span><span>6</span><span>7</span><span>9</span></div><div class="m" style="text-align:center;margin-bottom:14px">Show this at the chair</div>
-   <div class="row">Haircut <span>₹250</span></div><div class="row">Off-peak offer <span style="color:var(--mint)">−₹50</span></div><div class="row" style="border:0;color:#fff;font-weight:700">Total <span style="color:#fff">₹200</span></div></div>
+   <div class="row">Service <span>Haircut</span></div><div class="row">Barber <span>Arjun</span></div><div class="row" style="border:0">Chair ready <span style="color:var(--mint)">3:00 pm</span></div></div>
   <div class="tap" id="tap"></div></div><div class="isl"></div></div>
 </div>
 <p class="note">Sneak peek. Salons, prices and screens are samples, and the app may change before launch.</p>
@@ -129,7 +129,6 @@ h2{font:700 clamp(38px,5.4vw,68px)/1.04 var(--f);letter-spacing:-.045em;max-widt
 @media(max-width:860px){.wi{grid-template-columns:minmax(0,1fr)}.sv{grid-template-columns:repeat(2,minmax(0,1fr))}.si{padding:18px}}
 </style>
 <section id="what"><div class="w"><div class="eb" data-r>What you can book</div><h2 data-r data-words>Haircuts, beards <span class="g">and more.</span></h2>
-<div class="svh" data-r style="margin-top:50px"><p>Sample prices. Each salon sets its own.</p></div>
 <div class="sv" id="sv"></div></div></section>
 
 <style>
@@ -260,7 +259,7 @@ document.querySelectorAll('.mg').forEach(b=>{if(reduce)return;b.addEventListener
 
 const SAL=[['Studio Nine','Barbershop · 0.6 km','2 free','#1746D1'],['The Fade Room','Men\'s salon · 1.2 km','Off-peak','#8E7BFF'],['Clipper & Co','Barbershop · 2.0 km','1 free','#1D9E75'],['Groom House','Unisex salon · 2.8 km','5 pm','#C2410C']];
 $('list').innerHTML=SAL.map((s,i)=>`<div class="sc" id="sc${i}"><div class="av" style="background:${s[3]}22;color:${s[3]==='#1746D1'?'#7aa2ff':s[3]}">${s[0][0]}</div><div><b>${s[0]}</b><small>${s[1]}</small></div><em>${s[2]}</em></div>`).join('');
-const T=[['12:00',''],['1:00',''],['2:00','−20%'],['3:00','−20%'],['4:00','−20%'],['6:00','']];
+const T=[['12:00',''],['1:00',''],['2:00','Offer'],['3:00','Offer'],['4:00','Offer'],['6:00','']];
 $('tm').innerHTML=T.map((t,i)=>`<span id="t${i}">${t[0]}${t[1]?`<small>${t[1]}</small>`:''}</span>`).join('');
 const views=[$('v0'),$('v1'),$('v2')];const tap=$('tap');
 const doTap=(x,y)=>{tap.style.left=x+'px';tap.style.top=y+'px';tap.classList.remove('go');void tap.offsetWidth;tap.classList.add('go')};
@@ -281,11 +280,11 @@ $('mq').innerHTML=[...AREAS,...AREAS].map((a,i)=>i%3===0?`<b>${a}</b>`:`<span>${
 
 
 const SC='<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>';
-const SV=[['Haircut','30 min','₹200',SC],['Beard trim','15 min','₹100','<path d="M5 8c0 7 3 12 7 12s7-5 7-12"/><path d="M8 13c1.5 1 6.5 1 8 0"/>'],
- ['Haircut + beard','45 min','₹280','<path d="M4 20 20 4"/><path d="M14 4h6v6"/><circle cx="7" cy="7" r="3"/>'],['Clean shave','20 min','₹120','<path d="M3 17 15 5l4 4L7 21H3z"/><path d="M12 8l4 4"/>'],
- ['Kids haircut','25 min','₹150','<circle cx="12" cy="9" r="5"/><path d="M9 9h.01M15 9h.01M10 12c1 1 3 1 4 0M6 21c1-3 3.5-5 6-5s5 2 6 5"/>'],['Hair spa','40 min','₹500','<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>'],
- ['Hair colour','60 min','₹600','<path d="M19 3 9 13M7 15a3 3 0 1 0 2 2"/><path d="M15 3h4v4"/>'],['Facial','45 min','₹450','<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9 15c1.5 1.5 4.5 1.5 6 0"/>']];
-$('sv').innerHTML=SV.map((s,i)=>`<div class="si" data-r style="transition-delay:${(i%4)*.08}s"><svg viewBox="0 0 24 24">${s[3]}</svg><b>${s[0]}</b><span>${s[1]}<em style="font-style:normal;color:var(--ink)">from ${s[2]}</em></span></div>`).join('');
+const SV=[['Haircut','30 min','',SC],['Beard trim','15 min','','<path d="M5 8c0 7 3 12 7 12s7-5 7-12"/><path d="M8 13c1.5 1 6.5 1 8 0"/>'],
+ ['Haircut + beard','45 min','','<path d="M4 20 20 4"/><path d="M14 4h6v6"/><circle cx="7" cy="7" r="3"/>'],['Clean shave','20 min','','<path d="M3 17 15 5l4 4L7 21H3z"/><path d="M12 8l4 4"/>'],
+ ['Kids haircut','25 min','','<circle cx="12" cy="9" r="5"/><path d="M9 9h.01M15 9h.01M10 12c1 1 3 1 4 0M6 21c1-3 3.5-5 6-5s5 2 6 5"/>'],['Hair spa','40 min','','<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>'],
+ ['Hair colour','60 min','','<path d="M19 3 9 13M7 15a3 3 0 1 0 2 2"/><path d="M15 3h4v4"/>'],['Facial','45 min','','<circle cx="12" cy="12" r="9"/><path d="M9 10h.01M15 10h.01M9 15c1.5 1.5 4.5 1.5 6 0"/>']];
+$('sv').innerHTML=SV.map((s,i)=>`<div class="si" data-r style="transition-delay:${(i%4)*.08}s"><svg viewBox="0 0 24 24">${s[3]}</svg><b>${s[0]}</b><span>${s[1]}</span></div>`).join('');
 document.querySelectorAll('#sv [data-r]').forEach(e=>io.observe(e));
 const ST=[['Find','See barbers near you who are free right now.','<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>','Who\'s free near you'],
  ['Book','Pick a service, a barber and a time.','<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>','Your slot, held'],
@@ -308,7 +307,7 @@ const calc=()=>{const m=+wm.value,v=+wv.value,h=Math.round(m*v/60);
 wm.addEventListener('input',calc);wv.addEventListener('input',calc);calc();
 
 const H=[[3,'10'],[2.5,'11'],[2,'12'],[1.2,'1'],[1,'2'],[1.2,'3'],[2,'4'],[4.5,'5'],[7.5,'6'],[9.5,'7'],[10,'8'],[8,'9']];
-$('chart').innerHTML=H.map((h,i)=>`<div><b id="cb${i}" style="height:0%"><small>−20%</small></b><span>${h[1]}</span></div>`).join('');
+$('chart').innerHTML=H.map((h,i)=>`<div><b id="cb${i}" style="height:0%"><small>Offer</small></b><span>${h[1]}</span></div>`).join('');
 let offer=false;const draw=()=>H.forEach((h,i)=>{const b=$('cb'+i);const off=offer&&i>=4&&i<=6;const v=off?6.5:h[0];b.style.height=(v*9)+'%';b.className=off?'of':(i>=7?'pk':'')});
 const cio=new IntersectionObserver(es=>{if(es[0].isIntersecting){draw();cio.disconnect()}},{threshold:.3});cio.observe($('chart'));
 $('tg').addEventListener('click',()=>{offer=!offer;$('tg').setAttribute('aria-pressed',offer);draw()});
@@ -321,7 +320,6 @@ $('feat').innerHTML=FE.map((f,i)=>`<div class="fc" data-r style="transition-dela
 document.querySelectorAll('#feat [data-r]').forEach(e=>io.observe(e));
 
 const FQ=[['When does Vetiko launch?','We are launching in Kochi first, starting with a small group of salons. Early access users hear first.'],
- ['Is it free for customers?','Browsing is free. A small booking fee holds your slot, so salons know you are coming.'],
  ['What if I am running late or need to change?','You can reschedule or cancel from the app, and chat with the salon without sharing numbers.'],
  ['I own a salon. What do I need?','A smartphone and five minutes. Add your barbers, services and hours, and you are live.'],
  ['We already use a CRM. Will it work?','Yes. Vetiko can send bookings into your system and bring your outlets and prices back, so nothing is typed twice.']];
